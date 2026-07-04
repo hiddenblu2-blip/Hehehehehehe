@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Tell Me Few Things ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffb27a,#ff8fb1,#ffd1a4);
+}
+
+/* Background Hearts */
+
+.heart{
+    position:absolute;
+    top:-50px;
+    opacity:.28;
+    filter:blur(3px);
+    user-select:none;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+}
+100%{
+transform:translateY(120vh) rotate(360deg);
+}
+}
+
+/* Glass Box */
+
+.container{
+    position:relative;
+    z-index:5;
+    width:90%;
+    max-width:850px;
+    background:rgba(255,255,255,.16);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:45px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+h1{
+    color:white;
+    font-size:2.8rem;
+    margin-bottom:35px;
+    text-shadow:
+    0 0 10px white,
+    0 0 20px hotpink;
+}
+
+#question{
+    color:white;
+    font-size:2rem;
+    min-height:120px;
+    line-height:1.5;
+    text-shadow:0 0 10px rgba(255,255,255,.9);
+}
+
+.buttons{
+    margin-top:30px;
+}
+
+button{
+    margin:12px;
+    padding:16px 40px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4f8a;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.35s;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ffe4ef;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>First Tell Me Few Things ❤️</h1>
+
+<div id="question">
+Ready? 🥹💕
+</div>
+
+<div class="buttons" id="buttons">
+<button onclick="startQuestions()">Yes ❤️</button>
+</div>
+
+</div>
+
+<script>
+
+const questions=[
+{
+question:"1. Do you love me? ❤️",
+buttons:["Yes 💕","YES ❤️"]
+},
+{
+question:"2. So... do you think we have a future together? 🥹💖",
+buttons:["Yes 💞","YES ❤️"]
+},
+{
+question:"3. You know that I love you a lot? 🥰",
+buttons:["Yes ❤️","YES 💕"]
+},
+{
+question:'4. You know there is no "NO" option because I don\'t take no as an answer... especially from you hehe 😅❤️',
+buttons:["Next ➜"]
+}
+];
+
+let currentQuestion=0;
+
+function startQuestions(){
+showQuestion();
+}
+
+function showQuestion(){
+
+document.getElementById("question").innerHTML=
+questions[currentQuestion].question;
+
+const buttonArea=document.getElementById("buttons");
+buttonArea.innerHTML="";
+
+questions[currentQuestion].buttons.forEach(text=>{
+
+const btn=document.createElement("button");
+
+btn.innerHTML=text;
+
+btn.onclick=function(){
+
+currentQuestion++;
+
+if(currentQuestion<questions.length){
+
+showQuestion();
+
+}else{
+
+window.location.href="page3.html";
+
+}
+
+};
+
+buttonArea.appendChild(btn);
+
+});
+
+}
+
+/* Falling Hearts */
+
+const hearts=["❤️","💕","💖","💗","💘","💝"];
+
+for(let i=0;i<70;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(18+Math.random()*24)+"px";
+
+heart.style.animationDuration=(15+Math.random()*12)+"s";
+
+heart.style.animationDelay=Math.random()*10+"s";
+
+document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>

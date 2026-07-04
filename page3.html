@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love Letter ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Georgia',serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#ffb27a,#ff8fb1,#ffd1a4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+}
+
+/* Falling Hearts */
+
+.heart{
+    position:fixed;
+    top:-50px;
+    filter:blur(3px);
+    opacity:.28;
+    user-select:none;
+    animation:fall linear infinite;
+    z-index:1;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-10vh) rotate(0deg);
+}
+
+100%{
+transform:translateY(120vh) rotate(360deg);
+}
+
+}
+
+/* Letter */
+
+.letter{
+
+position:relative;
+z-index:5;
+
+width:90%;
+max-width:900px;
+
+background:#fffaf5;
+
+padding:50px;
+
+border-radius:18px;
+
+box-shadow:
+0 20px 45px rgba(0,0,0,.25);
+
+border:3px solid rgba(255,182,193,.5);
+
+}
+
+.envelope{
+
+text-align:center;
+
+font-size:60px;
+
+margin-bottom:15px;
+
+}
+
+h1{
+
+text-align:center;
+
+color:#ff4f8a;
+
+font-size:40px;
+
+margin-bottom:30px;
+
+text-shadow:0 0 12px pink;
+
+}
+
+p{
+
+font-size:22px;
+
+line-height:2;
+
+color:#555;
+
+text-align:justify;
+
+margin-bottom:25px;
+
+}
+
+.signature{
+
+margin-top:45px;
+
+text-align:right;
+
+font-size:28px;
+
+font-weight:bold;
+
+color:#ff4f8a;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="letter">
+
+<div class="envelope">✉️❤️</div>
+
+<h1>My Love</h1>
+
+<p>
+Sometimes I wonder how I got so lucky to have you in my life. You make my days brighter, my heart calmer, and my future feel so much more beautiful. I want you to know that my love for you isn't just about the happy moments—it's about choosing you every single day, through every smile, every challenge, and every distance between us.
+</p>
+
+<p>
+I care about you more than words can truly express. I care about your happiness, your dreams, your health, your peace of mind, and even the little things that make you smile. I want to be someone you can always rely on, someone who stands beside you no matter what.
+</p>
+
+<p>
+When I think about the future, I don't just see my dreams—I see our dreams. I imagine us growing together, supporting each other, celebrating our achievements, and building a life filled with love, trust, laughter, and countless memories. I want to keep learning about you, making you smile, and reminding you every single day how incredibly special you are to me.
+</p>
+
+<div class="signature">
+Forever Yours ❤️
+</div>
+
+</div>
+
+<script>
+
+const hearts=["❤️","💕","💖","💗","💘","💝"];
+
+for(let i=0;i<70;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(18+Math.random()*25)+"px";
+
+heart.style.animationDuration=(15+Math.random()*12)+"s";
+
+heart.style.animationDelay=Math.random()*10+"s";
+
+document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>

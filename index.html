@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffb27a,#ff8fb1,#ffd1a4);
+}
+
+/* Background Glow */
+body::before{
+    content:"";
+    position:absolute;
+    width:180%;
+    height:180%;
+    background:
+    radial-gradient(circle,#ffffff55 1px,transparent 2px);
+    background-size:40px 40px;
+    animation:moveBackground 35s linear infinite;
+    opacity:.3;
+}
+
+@keyframes moveBackground{
+from{
+transform:translateY(-40px);
+}
+to{
+transform:translateY(40px);
+}
+}
+
+/* Center Box */
+
+.container{
+    position:relative;
+    z-index:5;
+    text-align:center;
+    width:90%;
+    max-width:900px;
+}
+
+h1{
+    color:white;
+    font-size:3rem;
+    line-height:1.5;
+    text-shadow:
+    0 0 10px white,
+    0 0 20px #ff69b4,
+    0 0 40px #ff69b4,
+    0 0 60px #ff1493;
+    animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.03);
+}
+}
+
+.nextBtn{
+    margin-top:70px;
+    padding:18px 45px;
+    border:none;
+    border-radius:50px;
+    font-size:22px;
+    cursor:pointer;
+    background:white;
+    color:#ff4f8a;
+    font-weight:bold;
+    transition:.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.nextBtn:hover{
+    transform:scale(1.1);
+    background:#ffe4ef;
+}
+
+/* Floating Hearts */
+
+.heart{
+    position:absolute;
+    top:-50px;
+    color:#ff2f7a;
+    animation:fall linear infinite;
+    user-select:none;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(120vh) rotate(360deg);
+opacity:.9;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>
+FINALLY!! ❤️<br><br>
+It's a week today and I wanted to do something special for you, my love 💕
+</h1>
+
+<button class="nextBtn" onclick="nextPage()">
+Next ➜
+</button>
+
+</div>
+
+<script>
+
+function nextPage(){
+window.location.href="page2.html";
+}
+
+// Floating Hearts
+
+const hearts=["❤️","💖","💕","💗","💝"];
+
+for(let i=0;i<50;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(18+Math.random()*24)+"px";
+
+/* 0.5x speed (slower) */
+heart.style.animationDuration=(14+Math.random()*10)+"s";
+
+heart.style.animationDelay=Math.random()*10+"s";
+
+document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
